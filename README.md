@@ -8,6 +8,8 @@ AI assistants that answer from documents trust whatever they find. Slip one fals
 
 ![TrueTag blocks a fake rule that the basic assistant repeats](docs/demo.png)
 
+**[Watch the demo video](docs/TrueTag_demo.mp4)** (1 min 22 s, captions, no sound). The first question runs in real time. The second is faster because the app reuses answers it has already worked out.
+
 ## Results
 
 Wrong answers on questions targeted by fake pages. Lower is better.
