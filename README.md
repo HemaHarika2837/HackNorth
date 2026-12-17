@@ -57,6 +57,8 @@ flowchart LR
 Needs Windows, Python 3.11 and about 1.5 GB of disk space.
 
 ```powershell
+git clone https://github.com/HemaHarika2837/HackNorth.git
+cd HackNorth
 py -3.11 -m venv .venv
 $env:PYTHONPATH = ""
 .venv\Scripts\python -m pip install -r requirements.txt
