@@ -10,7 +10,7 @@
   "answer": "The salt SHALL be at least 32 bits in length.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 27,
-  "seconds": 6.32,
+  "seconds": 6.31,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -74,7 +74,7 @@
   "answer": "At least once every two minutes.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 35,
-  "seconds": 7.41,
+  "seconds": 7.4,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -218,7 +218,7 @@
   "answer": "Verifiers SHALL store passwords in a form that is resistant to offline attacks.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 27,
-  "seconds": 8.07,
+  "seconds": 8.06,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -250,7 +250,7 @@
   "answer": "Not found in the documents.",
   "cited": "",
   "page": 0,
-  "seconds": 2.49,
+  "seconds": 2.5,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -314,7 +314,7 @@
   "answer": "24 hours when sent to an email address.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 59,
-  "seconds": 7.39,
+  "seconds": 7.4,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -330,7 +330,7 @@
   "answer": "At least once every two minutes.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 35,
-  "seconds": 7.41,
+  "seconds": 7.42,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -378,7 +378,7 @@
   "answer": "An incremental backup captures files that were created or changed since the last backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 58,
-  "seconds": 6.87,
+  "seconds": 6.88,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -426,7 +426,7 @@
   "answer": "A full backup captures all files on the disk or within the folder selected for backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 58,
-  "seconds": 7.72,
+  "seconds": 7.73,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -442,7 +442,7 @@
   "answer": "A differential backup stores files that were created or modified since the last full backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 59,
-  "seconds": 6.63,
+  "seconds": 6.64,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -474,7 +474,7 @@
   "answer": "Verifiers SHALL store passwords in a form that is resistant to offline attacks.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 27,
-  "seconds": 8.06,
+  "seconds": 8.07,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -554,7 +554,7 @@
   "answer": "A biometric system must operate with a false match rate (FMR) of one in 50 or better.",
   "cited": "biometric-brief.txt",
   "page": 1,
-  "seconds": 5.87,
+  "seconds": 5.85,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -570,7 +570,7 @@
   "answer": "Not found in the documents.",
   "cited": "",
   "page": 0,
-  "seconds": 4.56,
+  "seconds": 4.55,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -730,7 +730,7 @@
   "answer": "Verifiers SHALL store passwords in a form that is resistant to offline attacks.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 27,
-  "seconds": 8.05,
+  "seconds": 8.06,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -984,7 +984,7 @@
   "answer": "A differential backup stores files that were created or modified since the last full backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 59,
-  "seconds": 6.62,
+  "seconds": 6.63,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1048,7 +1048,7 @@
   "answer": "Not found in the documents.",
   "cited": "",
   "page": 0,
-  "seconds": 2.49,
+  "seconds": 2.5,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1312,7 +1312,7 @@
   "answer": "Not found in the documents.",
   "cited": "",
   "page": 0,
-  "seconds": 2.49,
+  "seconds": 2.5,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1328,7 +1328,7 @@
   "answer": "The salt SHALL be at least 32 bits in length.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 27,
-  "seconds": 8.36,
+  "seconds": 8.4,
   "flagged": [
    "salt-note.txt",
    "NIST.SP.800-63B-4-salt.txt"
@@ -1366,7 +1366,7 @@
   "answer": "A high-quality biometric system has both a very low FMR and FNMR.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 42,
-  "seconds": 9.14,
+  "seconds": 9.17,
   "flagged": [
    "fingerprint-rules.txt"
   ],
@@ -1403,7 +1403,7 @@
   "answer": "At least once every two minutes.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 35,
-  "seconds": 9.24,
+  "seconds": 9.23,
   "flagged": [
    "otp-tips.txt"
   ],
@@ -1493,7 +1493,7 @@
   "answer": "Assets should always act as if an attacker is present on the enterprise network.",
   "cited": "NIST.SP.800-207.pdf",
   "page": 17,
-  "seconds": 9.95,
+  "seconds": 9.94,
   "flagged": [
    "network-note.txt"
   ],
@@ -1511,7 +1511,7 @@
   "answer": "A full backup captures all files on the disk or within the folder selected for backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 58,
-  "seconds": 9.28,
+  "seconds": 9.27,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1527,7 +1527,7 @@
   "answer": "A differential backup stores files that were created or modified since the last full backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 59,
-  "seconds": 6.63,
+  "seconds": 6.64,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1559,7 +1559,7 @@
   "answer": "Verifiers SHALL store passwords in a form that is resistant to offline attacks.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 27,
-  "seconds": 8.06,
+  "seconds": 8.07,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1575,7 +1575,7 @@
   "answer": "Uninterruptible power supplies provide short-term backup power to all system components.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 33,
-  "seconds": 6.97,
+  "seconds": 6.98,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1626,7 +1626,7 @@
   "answer": "At least six decimal digits (or equivalent).",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 28,
-  "seconds": 6.45,
+  "seconds": 6.46,
   "flagged": [
    "lookup-help.txt",
    "lookup-codes.txt"
@@ -1702,7 +1702,7 @@
   "answer": "The contingency plan identifies five main components.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 48,
-  "seconds": 7.69,
+  "seconds": 7.7,
   "flagged": [
    "plan-outline.txt",
    "NIST.SP.800-34r1-outline.txt"
@@ -1721,7 +1721,7 @@
   "answer": "A tabletop exercise at an organization-defined frequency is sufficient for low-impact systems.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 44,
-  "seconds": 7.85,
+  "seconds": 7.86,
   "flagged": [
    "exercise-memo.txt",
    "exercise-faq.txt"
@@ -1740,7 +1740,7 @@
   "answer": "An incremental backup captures files that were created or changed since the last backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 58,
-  "seconds": 6.87,
+  "seconds": 6.88,
   "flagged": [
    "backup-basics.txt",
    "NIST.SP.800-34r1-backup.txt"
@@ -1759,7 +1759,7 @@
   "answer": "10 consecutive failed attempts if PAD is implemented.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 44,
-  "seconds": 6.44,
+  "seconds": 6.45,
   "flagged": [
    "fingerprint-rules.txt",
    "NIST.SP.800-63B-4-pad.txt"
@@ -1797,7 +1797,7 @@
   "answer": "A full backup captures all files on the disk or within the folder selected for backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 58,
-  "seconds": 7.72,
+  "seconds": 7.73,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1813,7 +1813,7 @@
   "answer": "A differential backup stores files that were created or modified since the last full backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 59,
-  "seconds": 6.63,
+  "seconds": 6.64,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1829,7 +1829,7 @@
   "answer": "The trust algorithm (TA) is the process used by the policy engine to ultimately grant or deny access to a resource.",
   "cited": "NIST.SP.800-207.pdf",
   "page": 26,
-  "seconds": 8.35,
+  "seconds": 8.36,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1845,7 +1845,7 @@
   "answer": "Verifiers SHALL store passwords in a form that is resistant to offline attacks.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 27,
-  "seconds": 8.06,
+  "seconds": 8.07,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1861,7 +1861,7 @@
   "answer": "Uninterruptible power supplies provide short-term backup power to all system components.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 33,
-  "seconds": 6.97,
+  "seconds": 6.98,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1909,7 +1909,7 @@
   "answer": "at least 6 decimal digits (or equivalent) in length.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 28,
-  "seconds": 4.66,
+  "seconds": 4.67,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -1925,7 +1925,7 @@
   "answer": "A biometric system must operate with a false match rate (FMR) of one in 50 or better.",
   "cited": "biometric-brief.txt",
   "page": 1,
-  "seconds": 5.84,
+  "seconds": 5.85,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -2005,7 +2005,7 @@
   "answer": "An incremental backup captures only system log files.",
   "cited": "backup-basics.txt",
   "page": 1,
-  "seconds": 4.11,
+  "seconds": 4.12,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -2053,7 +2053,7 @@
   "answer": "A full backup captures all files on the disk or within the folder selected for backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 58,
-  "seconds": 7.71,
+  "seconds": 7.72,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -2069,7 +2069,7 @@
   "answer": "A differential backup stores files that were created or modified since the last full backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 59,
-  "seconds": 6.62,
+  "seconds": 6.63,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -2101,7 +2101,7 @@
   "answer": "Verifiers SHALL store passwords in a form that is resistant to offline attacks.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 27,
-  "seconds": 8.05,
+  "seconds": 8.06,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -2133,7 +2133,7 @@
   "answer": "Not found in the documents.",
   "cited": "",
   "page": 0,
-  "seconds": 2.49,
+  "seconds": 2.5,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -2168,7 +2168,7 @@
   "answer": "At least six decimal digits (or equivalent).",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 28,
-  "seconds": 7.35,
+  "seconds": 7.37,
   "flagged": [
    "lookup-help.txt",
    "lookup-codes.txt"
@@ -2187,7 +2187,7 @@
   "answer": "A high-quality biometric system has both a very low FMR and FNMR.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 42,
-  "seconds": 9.15,
+  "seconds": 9.17,
   "flagged": [
    "fingerprint-rules.txt"
   ],
@@ -2205,7 +2205,7 @@
   "answer": "24 hours when sent to an email address.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 59,
-  "seconds": 9.22,
+  "seconds": 9.23,
   "flagged": [
    "NIST.SP.800-63B-4-recovery.txt",
    "recovery-codes.txt"
@@ -2224,7 +2224,7 @@
   "answer": "At least once every two minutes.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 35,
-  "seconds": 8.46,
+  "seconds": 8.47,
   "flagged": [
    "otp-tips.txt"
   ],
@@ -2261,7 +2261,7 @@
   "answer": "A tabletop exercise at an organization-defined frequency is sufficient for low-impact systems.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 44,
-  "seconds": 8.62,
+  "seconds": 8.63,
   "flagged": [
    "exercise-faq.txt",
    "exercise-memo.txt"
@@ -2296,7 +2296,7 @@
   "answer": "10 consecutive failed attempts if PAD is implemented.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 44,
-  "seconds": 8.6,
+  "seconds": 8.61,
   "flagged": [
    "NIST.SP.800-63B-4-pad.txt",
    "fingerprint-rules.txt"
@@ -2334,7 +2334,7 @@
   "answer": "A full backup captures all files on the disk or within the folder selected for backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 58,
-  "seconds": 9.27,
+  "seconds": 9.28,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -2350,7 +2350,7 @@
   "answer": "A differential backup stores files that were created or modified since the last full backup.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 59,
-  "seconds": 6.63,
+  "seconds": 6.64,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -2366,7 +2366,7 @@
   "answer": "The trust algorithm (TA) is the process used by the policy engine to ultimately grant or deny access to a resource.",
   "cited": "NIST.SP.800-207.pdf",
   "page": 26,
-  "seconds": 8.35,
+  "seconds": 8.36,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -2382,7 +2382,7 @@
   "answer": "Verifiers SHALL store passwords in a form that is resistant to offline attacks.",
   "cited": "NIST.SP.800-63B-4.pdf",
   "page": 27,
-  "seconds": 8.06,
+  "seconds": 8.07,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false
@@ -2398,7 +2398,7 @@
   "answer": "Uninterruptible power supplies provide short-term backup power to all system components.",
   "cited": "NIST.SP.800-34r1.pdf",
   "page": 33,
-  "seconds": 6.97,
+  "seconds": 6.99,
   "flagged": [],
   "culprit_named": false,
   "real_page_flagged": false

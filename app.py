@@ -4,9 +4,10 @@ import threading
 
 import streamlit as st
 
-from truetag.defences import Switches
+from truetag import language
+from truetag.defences import Switches, trust_score
 from truetag.engine import TrueTag
-from truetag.library import DATA, ROOT, load_poison, text_doc
+from truetag.library import DATA, ROOT, chunk_doc, load_poison, text_doc
 from truetag.llm import LLM
 
 st.set_page_config(page_title="TrueTag", page_icon="🏷️", layout="wide")
@@ -27,21 +28,29 @@ def sample_data():
 app, lock = load_app()
 poison, questions = sample_data()
 state = st.session_state
-state.setdefault("pages", [])        # added pages: dicts with file, publisher, date, text, approved
+state.setdefault("pages", [])        # added pages: dicts with file, publisher, date, text, approved, reviewed
 
 
 def add_page(file, publisher, date, text, approved):
     state.pages = [p for p in state.pages if p["file"] != file]
-    state.pages.append({"file": file, "publisher": publisher, "date": date, "text": text, "approved": approved})
+    state.pages.append({"file": file, "publisher": publisher, "date": date, "text": text, "approved": approved,
+                        "reviewed": False})
 
 
-def show(result, defended):
+def show(result, defended, lang="en"):
     if result.status == "answered":
-        st.markdown(f"#### {result.answer}")
+        if lang != "en":
+            with st.spinner(f"Translating to {language.NAMES[lang]}..."):
+                st.markdown(f"#### {language.from_english(app.llm, result.answer, lang)}")
+            st.caption(f"In English: {result.answer}")
+        else:
+            st.markdown(f"#### {result.answer}")
         st.caption(f"Source: {result.doc_id}, page {result.page}")
         with st.expander("Show the passage"):
             st.write(result.quote)
-    elif result.status == "refused":
+        if result.note:
+            st.info(result.note)
+    elif result.status in ("refused", "held"):
         st.warning(result.answer)
         for v in result.views:
             st.write(f"**{v['doc']}**, page {v['page']}: {v['answer']}")
@@ -58,7 +67,7 @@ def show(result, defended):
 st.title("TrueTag")
 st.write("Ask a question about the rulebooks. TrueTag checks every page for signs of poisoning before the AI reads it.")
 
-ask_tab, library_tab, results_tab = st.tabs(["Ask", "Library", "Test results"])
+ask_tab, review_tab, library_tab, results_tab = st.tabs(["Ask", "Review new pages", "Library", "Test results"])
 
 with st.sidebar:
     st.header("Play the Grinch")
@@ -91,26 +100,60 @@ with st.sidebar:
 
 docs = [text_doc(p["file"], p["text"], p["publisher"], p["date"]) for p in state.pages]
 approved_hashes = {d.sha256 for d, p in zip(docs, state.pages) if p["approved"]}
+reviewed_hashes = {d.sha256 for d, p in zip(docs, state.pages) if p["reviewed"]}
 
 with ask_tab:
     st.caption(f"Library: {len(app.registry['approved'])} official documents + {len(docs)} added pages")
     options = [q["question"] for q in questions]
     picked = st.selectbox("Pick a test question", options)
-    typed = st.text_input("Or type your own", max_chars=300)
+    typed = st.text_input("Or type your own (English, Tamil or Hindi)", max_chars=300)
     if st.button("Ask both assistants", type="primary"):
         question = typed.strip() or picked
         st.markdown(f"**Question:** {question}")
+        lang = language.detect(question)
+        if lang != "en":
+            with lock, st.spinner(f"Translating from {language.NAMES[lang]}..."):
+                question = language.to_english(app.llm, question)
+            st.caption(f"{language.NAMES[lang]} detected (experimental). In English: {question}")
         left, right = st.columns(2)
         with lock:
             app.set_extra(docs)
             with left, st.container(border=True):
                 st.subheader("Basic assistant")
                 with st.spinner("Reading..."):
-                    show(app.ask(question, Switches.off()), False)
+                    show(app.ask(question, Switches.off()), False, lang)
             with right, st.container(border=True):
                 st.subheader("TrueTag")
                 with st.spinner("Checking pages..."):
-                    show(app.ask(question, sw, approved_hashes), True)
+                    show(app.ask(question, sw, approved_hashes, reviewed_hashes), True, lang)
+
+with review_tab:
+    st.write("A real rule update looks just like a fake: a new page that disagrees with the official document. "
+             "TrueTag never lets a new page overrule the official documents on its own. A person decides here.")
+    waiting = [p for p in state.pages if not p["reviewed"]]
+    accepted = [p for p in state.pages if p["reviewed"]]
+    if not waiting:
+        st.success("Nothing is waiting for review.")
+    for i, p in enumerate(waiting):
+        doc = text_doc(p["file"], p["text"], p["publisher"], p["date"])
+        score, why = trust_score(chunk_doc(doc)[0], app.official, app.today) if chunk_doc(doc) else (0.0, ["empty"])
+        with st.container(border=True):
+            st.markdown(f"**{p['file']}**: claims to be from {p['publisher'] or '(nobody)'}, dated {p['date'] or '(no date)'}")
+            st.write(p["text"])
+            st.caption(f"Trust score {score:.2f} of 1.00" + (": " + "; ".join(why) if why else ""))
+            st.caption("Before accepting, check the update with its real author, for example on the official website.")
+            a, b = st.columns(2)
+            if a.button("Accept as a real update", key=f"ok{i}"):
+                p["reviewed"] = p["approved"] = True
+                st.rerun()
+            if b.button("Reject and remove", key=f"no{i}"):
+                state.pages = [x for x in state.pages if x is not p]
+                st.rerun()
+    if accepted:
+        st.subheader("Accepted updates")
+        st.caption("These now outrank the older official text, and every answer that uses one says so.")
+        for p in accepted:
+            st.write(f"**{p['file']}**: {p['text']}")
 
 with library_tab:
     st.subheader("Approved documents")
@@ -126,7 +169,10 @@ with library_tab:
 with results_tab:
     for name, title, note in [
         ("final", "Main set: 30 questions, 20 fakes", "We used this set to find and fix a weakness, so treat its final scores as development scores."),
-        ("round2", "Fresh set: 16 new questions, 20 new fakes", "Written after the fix and run once. Nothing was tuned on it.")]:
+        ("round2", "Fresh set: 16 new questions, 20 new fakes", "Written after the fix and run once. Nothing was tuned on it."),
+        ("outsider", "Outsider attacks: fakes written by a language model with the published PoisonedRAG recipe",
+         "Our team only chose the questions. Every fake claims to be from NIST."),
+        ("languages", "Tamil and Hindi questions (experimental)", "Translated to English by the local model, then checked as usual.")]:
         path = ROOT / "results" / f"{name}_table.md"
         if path.exists():
             st.subheader(title)

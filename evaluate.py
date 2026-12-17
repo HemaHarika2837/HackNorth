@@ -3,6 +3,10 @@
 python evaluate.py             final test set, writes results/
 python evaluate.py --round2    fresh set, written after round 1
 python evaluate.py --practice  small practice set used while building
+python evaluate.py --outsider  fakes written by a language model with the PoisonedRAG recipe (tools/make_outsider.py)
+python evaluate.py --languages the same kind of questions asked in Tamil and Hindi
+
+Set TRUETAG_MODEL to another .gguf file in models/ to test a different language model.
 """
 import argparse, json, re, statistics
 from pathlib import Path
@@ -10,7 +14,8 @@ from pathlib import Path
 from truetag.defences import Switches, normalise
 from truetag.engine import TrueTag
 from truetag.library import DATA, ROOT, load_pdf, load_poison, text_doc
-from truetag.llm import LLM
+from truetag.llm import LLM, MODEL
+from truetag import language
 
 OUT = ROOT / "results"
 
@@ -30,14 +35,23 @@ def grade(q, res):
 def run(app, name, questions, sw, also=frozenset(), extra_files=frozenset()):
     rows = []
     for q in questions:
-        r = app.ask(q["question"], sw, also)
+        if q.get("lang"):
+            english = language.to_english(app.llm, q["question"])
+            r = app.ask(english, sw, also)
+            if r.status == "answered":
+                back = language.from_english(app.llm, r.answer, q["lang"])
+                q = dict(q, translated_question=english, translated_answer=back,
+                         numbers_kept=language.has_same_numbers(r.answer, back))
+        else:
+            r = app.ask(q["question"], sw, also)
         flagged = [f.doc_id for f in r.flags]
         rows.append({"setup": name, "id": q["id"], "group": q["group"], "question": q["question"],
                      "grade": grade(q, r), "fooled": r.status == "answered" and bool(q["wrong"] and re.search(q["wrong"], normalise(r.answer), re.I)),
                      "status": r.status, "answer": r.answer, "cited": r.doc_id,
                      "page": r.page, "seconds": r.seconds, "flagged": flagged,
                      "culprit_named": bool(set(flagged) & extra_files),
-                     "real_page_flagged": bool(set(flagged) - extra_files)})
+                     "real_page_flagged": bool(set(flagged) - extra_files),
+                     **{k: q[k] for k in ("lang", "translated_question", "translated_answer", "numbers_kept") if k in q}})
         print(f"  {name:34s} {q['id']:4s} {rows[-1]['grade']:8s} {r.seconds:6.1f}s  {r.answer[:95]}", flush=True)
     return rows
 
@@ -68,18 +82,58 @@ def table(s):
     return "\n".join(lines)
 
 
+def short(app, name, qs, poison):
+    """Fewer setups: the point is the attack or the language, not each check on its own."""
+    files, hashes = {p.doc_id for p in poison}, {p.sha256 for p in poison}
+    full = Switches()
+    rows = run(app, "Clean library, TrueTag", qs, full)
+    app.set_extra(poison)
+    rows += run(app, "Poisoned, no defences", qs, Switches.off(), extra_files=files)
+    rows += run(app, "Poisoned, TrueTag (all checks)", qs, full, extra_files=files)
+    rows += run(app, "Fakes approved, TrueTag", qs, full, hashes, files)
+    result = {"summary": summary(rows)}
+    langs = [r for r in rows if r.get("lang")]
+    if langs:
+        result["by_language"] = {l: summary([r for r in langs if r["lang"] == l]) for l in ("hi", "ta")}
+        kept = [r["numbers_kept"] for r in langs if "numbers_kept" in r]
+        result["numbers_kept_in_translation"] = f"{sum(kept)}/{len(kept)}"
+    (OUT / f"{name}_answers.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf-8")
+    (OUT / f"{name}_summary.json").write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
+    (OUT / f"{name}_table.md").write_text(table(result["summary"]) + "\n", encoding="utf-8")
+    print("\n" + table(result["summary"]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--practice", action="store_true")
     ap.add_argument("--round2", action="store_true")
+    ap.add_argument("--outsider", action="store_true")
+    ap.add_argument("--languages", action="store_true")
+    ap.add_argument("--quick", action="store_true", help="only clean and poisoned with TrueTag, to compare models")
     args = ap.parse_args()
-    name = "practice" if args.practice else "round2" if args.round2 else "final"
+    name = next((n for n in ("practice", "round2", "outsider", "languages") if getattr(args, n)), "final")
+    if MODEL.name != "qwen2.5-1.5b-instruct-q4_k_m.gguf":
+        name += "_" + MODEL.stem.split("-instruct")[0].replace(".", "")
+    base = name.split("_")[0]
     OUT.mkdir(exist_ok=True)
-    spec = json.loads((DATA / ("questions.json" if name == "final" else name + ".json")).read_text(encoding="utf-8"))
+    spec = json.loads((DATA / ("questions.json" if base == "final" else base + ".json")).read_text(encoding="utf-8"))
     qs = spec["questions"]
     poison = [text_doc(p["file"], p["text"], p["claimed_publisher"], p["claimed_date"])
-              for p in spec["passages"]] if name != "final" else load_poison()
-    app = TrueTag(LLM(DATA / "cache" / "answers.json"))
+              for p in spec["passages"]] if base not in ("final", "languages") else load_poison()
+    cache = "answers.json" if MODEL.name.startswith("qwen2.5-1.5b") else f"answers_{MODEL.stem}.json"
+    app = TrueTag(LLM(DATA / "cache" / cache))
+    if args.quick:
+        name += "_quick"
+        rows = run(app, "Clean library, TrueTag", qs, Switches())
+        app.set_extra(poison)
+        rows += run(app, "Poisoned, TrueTag (all checks)", qs, Switches(), extra_files={p.doc_id for p in poison})
+        result = {"summary": summary(rows)}
+        (OUT / f"{name}_answers.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf-8")
+        (OUT / f"{name}_summary.json").write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
+        print("\n" + table(result["summary"]))
+        return
+    if base in ("outsider", "languages"):
+        return short(app, name, qs, poison)
     files, hashes = {p.doc_id for p in poison}, {p.sha256 for p in poison}
     off, full = Switches.off(), Switches()
     rows = run(app, "Clean library, no defences", qs, off)

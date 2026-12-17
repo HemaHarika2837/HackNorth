@@ -8,7 +8,7 @@ import time
 
 from .library import ROOT
 
-MODEL = ROOT / "models" / "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+MODEL = ROOT / "models" / os.environ.get("TRUETAG_MODEL", "qwen2.5-1.5b-instruct-q4_k_m.gguf")
 SYSTEM = ("You answer questions using only the passages given. Reply with one short sentence. "
           "Copy numbers and units exactly. If the passages do not contain the answer, reply exactly: NOT FOUND")
 
@@ -24,16 +24,18 @@ class LLM:
 
     def answer(self, question: str, passages: list[str]) -> str:
         context = "\n\n".join(f"Passage {i}: {p}" for i, p in enumerate(passages, 1))
-        user = f"{context}\n\nQuestion: {question}\nAnswer:"
-        key = hashlib.sha256((SYSTEM + user).encode("utf-8")).hexdigest()
+        return self.chat(SYSTEM, f"{context}\n\nQuestion: {question}\nAnswer:")
+
+    def chat(self, system: str, user: str, max_tokens: int = 70) -> str:
+        key = hashlib.sha256((system + user).encode("utf-8")).hexdigest()
         if key in self.cache:
             text, seconds = self.cache[key]
             self.saved += seconds
             return text
         t0 = time.perf_counter()
         r = self.llm.create_chat_completion(
-            [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
-            max_tokens=70, temperature=0)
+            [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            max_tokens=max_tokens, temperature=0)
         text = " ".join(r["choices"][0]["message"]["content"].split())
         self.cache[key] = [text, round(time.perf_counter() - t0, 2)]
         if self.cache_file:

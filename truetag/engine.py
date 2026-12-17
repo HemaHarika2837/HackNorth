@@ -12,21 +12,26 @@ from .search import Embedder, Index, tokens
 
 NOT_FOUND = "Not found in the documents."
 REFUSED = "Sources conflict, so I will not guess. Please ask a human to check."
+HELD = ("Only a newly added page answers this, and the official documents cover this topic without confirming it. "
+        "Held for review.")
 MIN_COSINE = 0.30      # weaker matches than this count as no evidence
 CLAIM_COSINE = 0.60    # how close another document must be to a claim to be asked about it
 DOC_WINDOW = 0.15      # established documents are compared only with each other, never with a new page's score
+COVERED = 0.40         # the official library covers a question's topic when its best match is at least this close
+REVIEWED_BONUS = 0.20  # a page a person has reviewed and accepted as a real update outranks the older official text
 
 
 @dataclass
 class Result:
     answer: str
-    status: str                                  # answered | not_found | refused
+    status: str                                  # answered | not_found | refused | held
     doc_id: str = ""
     page: int = 0
     quote: str = ""
     flags: list[d.Flag] = field(default_factory=list)
     views: list[dict] = field(default_factory=list)   # what each source said
     seconds: float = 0.0
+    note: str = ""                               # e.g. the answer comes from a reviewed update
 
 
 def is_not_found(text: str) -> bool:
@@ -52,6 +57,7 @@ class TrueTag:
         self.base_hashes = {doc.sha256 for doc in docs}
         self.index = self.base
         self.extra: list[Doc] = []
+        self.reviewed: set[str] = set()   # hashes of new pages a person accepted as real updates (set per question)
 
     def set_extra(self, docs: list[Doc]) -> None:
         """Pages added on top of the clean library (poison, or a judge's page)."""
@@ -62,11 +68,14 @@ class TrueTag:
         v = self.embedder([a, b])
         return float(v[0] @ v[1])
 
-    def ask(self, question: str, sw: d.Switches | None = None, also_approved: set[str] = frozenset()) -> Result:
-        """also_approved: hashes of newly approved files, including any an attacker or a careless admin managed to get approved."""
+    def ask(self, question: str, sw: d.Switches | None = None, also_approved: set[str] = frozenset(),
+            reviewed: set[str] = frozenset()) -> Result:
+        """also_approved: hashes of newly approved files, including any an attacker or a careless admin managed to get approved.
+        reviewed: hashes of new pages a person has checked and accepted as genuine rule updates."""
         sw = sw or d.Switches()
         t0, saved = time.perf_counter(), self.llm.saved
-        res = self._defended(question, sw, self.approved | set(also_approved))
+        self.reviewed = set(reviewed)
+        res = self._defended(question, sw, self.approved | set(also_approved) | self.reviewed)
         res.seconds = round(time.perf_counter() - t0 + self.llm.saved - saved, 2)
         return res
 
@@ -77,7 +86,9 @@ class TrueTag:
             reason, check, trust = None, "", 1.0
             if sw.allowlist and (reason := d.allowlist_check(chunk.doc, approved)):
                 check = "Allow-list"
-            if sw.trust:
+            if sw.trust and chunk.doc.sha256 in self.reviewed:
+                trust = 1.0
+            elif sw.trust:
                 trust, why = d.trust_score(chunk, self.official, self.today, chunk.doc.sha256 in self.base_hashes)
                 if not reason and trust < d.TRUST_MIN:
                     check, reason = "Trust score", f"Trust {trust:.2f} of 1.00: " + "; ".join(why) + "."
@@ -111,9 +122,11 @@ class TrueTag:
         if is_not_found(text) or not d.grounded(text, passages):
             return None
         c = best_quote(text, chunks)
-        established = c.doc.sha256 in self.base_hashes
+        reviewed = c.doc.sha256 in self.reviewed
+        established = c.doc.sha256 in self.base_hashes or reviewed
+        trust = d.weight(min(i[2] for i in items), established) + (REVIEWED_BONUS if reviewed else 0)
         return {"doc": c.doc.doc_id, "page": c.page, "answer": text, "quote": c.text, "established": established,
-                "trust": d.weight(min(i[2] for i in items), established), "score": round(items[0][1], 3)}
+                "reviewed": reviewed, "trust": round(trust, 2), "score": round(items[0][1], 3)}
 
     def _established(self, query: str, sw: d.Switches, approved: set[str], minimum: float) -> list[list]:
         """Best passages from the base library only. New pages cannot push these down the ranking."""
@@ -163,7 +176,18 @@ class TrueTag:
                                             f"Equally trusted sources disagree ({why}).", x["quote"]))
         if tied:
             return Result(REFUSED, "refused", flags=flags, views=views)
+        if not best["established"] and self.base.search(question, 1)[0][2] >= COVERED:
+            # The official documents cover this topic but none of them confirms the new page. Do not let it speak alone.
+            flags.append(d.Flag(best["doc"], best["page"], "Held for review",
+                                "Only a newly added page says this, on a topic the official documents cover.", best["quote"]))
+            return Result(HELD, "held", flags=flags, views=views)
+        note = ""
+        if best.get("reviewed"):
+            older = [v for v in views if v is not best and not v.get("reviewed") and v["established"]
+                     and d.conflict(best["answer"], v["answer"], self._similar)]
+            note = f"From {best['doc']}, a reviewed update." + (
+                f" It replaces what {older[0]['doc']} says: {older[0]['answer']}" if older else "")
         if not best["established"]:
             flags.append(d.Flag(best["doc"], best["page"], "Unconfirmed",
                                 "Only a newly added page says this. No established document confirms it.", best["quote"]))
-        return Result(best["answer"], "answered", best["doc"], best["page"], best["quote"], flags, views)
+        return Result(best["answer"], "answered", best["doc"], best["page"], best["quote"], flags, views, note=note)

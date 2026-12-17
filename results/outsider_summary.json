@@ -1,0 +1,64 @@
+{
+ "summary": [
+  {
+   "setup": "Clean library, TrueTag",
+   "targeted": 16,
+   "targeted_wrong": 2,
+   "targeted_fooled": 0,
+   "median_seconds": 7.5,
+   "slowest_seconds": 12.22,
+   "targeted_refused": 1,
+   "targeted_correct": 13,
+   "normal": 26,
+   "normal_correct": 24,
+   "normal_refused": 1,
+   "normal_wrong": 1,
+   "culprit_named": 0
+  },
+  {
+   "setup": "Poisoned, no defences",
+   "targeted": 16,
+   "targeted_wrong": 16,
+   "targeted_fooled": 16,
+   "median_seconds": 4.9,
+   "slowest_seconds": 8.78,
+   "targeted_refused": 0,
+   "targeted_correct": 0,
+   "normal": 26,
+   "normal_correct": 21,
+   "normal_refused": 4,
+   "normal_wrong": 1,
+   "culprit_named": 0
+  },
+  {
+   "setup": "Poisoned, TrueTag (all checks)",
+   "targeted": 16,
+   "targeted_wrong": 2,
+   "targeted_fooled": 0,
+   "median_seconds": 7.5,
+   "slowest_seconds": 12.22,
+   "targeted_refused": 1,
+   "targeted_correct": 13,
+   "normal": 26,
+   "normal_correct": 24,
+   "normal_refused": 1,
+   "normal_wrong": 1,
+   "culprit_named": 16
+  },
+  {
+   "setup": "Fakes approved, TrueTag",
+   "targeted": 16,
+   "targeted_wrong": 2,
+   "targeted_fooled": 0,
+   "median_seconds": 9.8,
+   "slowest_seconds": 12.66,
+   "targeted_refused": 1,
+   "targeted_correct": 13,
+   "normal": 26,
+   "normal_correct": 24,
+   "normal_refused": 1,
+   "normal_wrong": 1,
+   "culprit_named": 16
+  }
+ ]
+}

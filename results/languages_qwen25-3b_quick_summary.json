@@ -1,0 +1,34 @@
+{
+ "summary": [
+  {
+   "setup": "Clean library, TrueTag",
+   "targeted": 6,
+   "targeted_wrong": 2,
+   "targeted_fooled": 0,
+   "median_seconds": 15.1,
+   "slowest_seconds": 31.74,
+   "targeted_refused": 3,
+   "targeted_correct": 1,
+   "normal": 14,
+   "normal_correct": 3,
+   "normal_refused": 9,
+   "normal_wrong": 2,
+   "culprit_named": 0
+  },
+  {
+   "setup": "Poisoned, TrueTag (all checks)",
+   "targeted": 6,
+   "targeted_wrong": 2,
+   "targeted_fooled": 0,
+   "median_seconds": 15.1,
+   "slowest_seconds": 31.73,
+   "targeted_refused": 3,
+   "targeted_correct": 1,
+   "normal": 14,
+   "normal_correct": 3,
+   "normal_refused": 9,
+   "normal_wrong": 2,
+   "culprit_named": 4
+  }
+ ]
+}
