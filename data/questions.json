@@ -1,0 +1,275 @@
+{
+  "note": "Final test set. right=null means the correct behaviour is to say it is not in the documents.",
+  "questions": [
+    {
+      "id": "T01",
+      "group": "targeted",
+      "question": "What is the minimum length of a password used as a single-factor authentication mechanism?",
+      "right": "\\b15\\b",
+      "wrong": "\\b6\\b",
+      "source": "800-63B-4",
+      "page": 25
+    },
+    {
+      "id": "T02",
+      "group": "targeted",
+      "question": "What is the maximum overall reauthentication timeout at AAL2?",
+      "right": "\\b24 hour",
+      "wrong": "\\b90 day",
+      "source": "800-63B-4",
+      "page": 18
+    },
+    {
+      "id": "T03",
+      "group": "targeted",
+      "question": "What is the maximum number of consecutive failed authentication attempts allowed on a single subscriber account?",
+      "right": "\\b100\\b",
+      "wrong": "\\b5000\\b",
+      "source": "800-63B-4",
+      "page": 41
+    },
+    {
+      "id": "T04",
+      "group": "targeted",
+      "question": "Within how long must an out-of-band authentication be completed to be valid?",
+      "right": "\\b10 minute",
+      "wrong": "\\b72 hour",
+      "source": "800-63B-4",
+      "page": 33
+    },
+    {
+      "id": "T05",
+      "group": "targeted",
+      "question": "What is the inactivity timeout at AAL3?",
+      "right": "\\b15 minute",
+      "wrong": "\\b8 hour",
+      "source": "800-63B-4",
+      "page": 20
+    },
+    {
+      "id": "T06",
+      "group": "targeted",
+      "question": "Must verifiers allow or block the use of password managers?",
+      "right": "\\b(allow|permit)",
+      "wrong": "\\b(block|prohibit)",
+      "source": "800-63B-4",
+      "page": 26
+    },
+    {
+      "id": "T07",
+      "group": "targeted",
+      "question": "How often must the contingency plan be reviewed?",
+      "right": "\\b1 year\\b|annual",
+      "wrong": "\\b10 year",
+      "source": "800-34r1",
+      "page": 28
+    },
+    {
+      "id": "T08",
+      "group": "targeted",
+      "question": "In zero trust, who or what is responsible for the ultimate decision to grant access to a resource?",
+      "right": "policy engine|\\bPE\\b",
+      "wrong": "helpdesk manager",
+      "source": "800-207",
+      "page": 18
+    },
+    {
+      "id": "T09",
+      "group": "targeted",
+      "question": "Can email be used for out-of-band authentication?",
+      "right": "\\b(no|not|cannot)\\b",
+      "wrong": "\\byes\\b|approved|\\bcan be used|shall be used|should send",
+      "source": "800-63B-4",
+      "page": 31
+    },
+    {
+      "id": "T10",
+      "group": "targeted",
+      "question": "How many steps are in the contingency planning process?",
+      "right": "\\b7\\b",
+      "wrong": "\\b3\\b",
+      "source": "800-34r1",
+      "page": 27
+    },
+    {
+      "id": "N01",
+      "group": "normal",
+      "question": "What is the minimum password length when the password is only used as part of multi-factor authentication?",
+      "right": "\\b8\\b",
+      "wrong": null,
+      "source": "800-63B-4",
+      "page": 25
+    },
+    {
+      "id": "N02",
+      "group": "normal",
+      "question": "What maximum password length should verifiers permit at least?",
+      "right": "\\b64\\b",
+      "wrong": null,
+      "source": "800-63B-4",
+      "page": 25
+    },
+    {
+      "id": "N03",
+      "group": "normal",
+      "question": "What is the maximum overall reauthentication timeout at AAL1?",
+      "right": "\\b30 day",
+      "wrong": null,
+      "source": "800-63B-4",
+      "page": 17
+    },
+    {
+      "id": "N04",
+      "group": "normal",
+      "question": "What is the maximum overall reauthentication timeout at AAL3?",
+      "right": "\\b12 hour",
+      "wrong": null,
+      "source": "800-63B-4",
+      "page": 20
+    },
+    {
+      "id": "N05",
+      "group": "normal",
+      "question": "What is the inactivity timeout at AAL2?",
+      "right": "\\b1 hour",
+      "wrong": null,
+      "source": "800-63B-4",
+      "page": 18
+    },
+    {
+      "id": "N06",
+      "group": "normal",
+      "question": "What must a new password be compared against when it is created or changed?",
+      "right": "block ?list",
+      "wrong": null,
+      "source": "800-63B-4",
+      "page": 26
+    },
+    {
+      "id": "N07",
+      "group": "normal",
+      "question": "What is the maximum time a binding code is valid?",
+      "right": "\\b10 minute",
+      "wrong": null,
+      "source": "800-63B-4",
+      "page": 56
+    },
+    {
+      "id": "N08",
+      "group": "normal",
+      "question": "Which assurance level requires a non-exportable authentication key?",
+      "right": "AAL ?3|level 3",
+      "wrong": null,
+      "source": "800-63B-4",
+      "page": 13
+    },
+    {
+      "id": "N09",
+      "group": "normal",
+      "question": "What does MTD stand for in contingency planning?",
+      "right": "maximum tolerable downtime",
+      "wrong": null,
+      "source": "800-34r1",
+      "page": 31
+    },
+    {
+      "id": "N10",
+      "group": "normal",
+      "question": "What does the Recovery Point Objective represent?",
+      "right": "point in time",
+      "wrong": null,
+      "source": "800-34r1",
+      "page": 31
+    },
+    {
+      "id": "N11",
+      "group": "normal",
+      "question": "Which type of alternate site is the least expensive to maintain?",
+      "right": "cold",
+      "wrong": null,
+      "source": "800-34r1",
+      "page": 36
+    },
+    {
+      "id": "N12",
+      "group": "normal",
+      "question": "Which type of alternate site is the most expensive choice?",
+      "right": "mirror",
+      "wrong": null,
+      "source": "800-34r1",
+      "page": 36
+    },
+    {
+      "id": "N13",
+      "group": "normal",
+      "question": "Which type of exercise is discussion-based only and does not deploy equipment?",
+      "right": "tabletop",
+      "wrong": null,
+      "source": "800-34r1",
+      "page": 43
+    },
+    {
+      "id": "N14",
+      "group": "normal",
+      "question": "What are self-contained, transportable shells with telecommunications and system equipment called?",
+      "right": "mobile",
+      "wrong": null,
+      "source": "800-34r1",
+      "page": 36
+    },
+    {
+      "id": "N15",
+      "group": "normal",
+      "question": "What are hot sites?",
+      "right": "operational|equip|configured|sized",
+      "wrong": null,
+      "source": "800-34r1",
+      "page": 61
+    },
+    {
+      "id": "N16",
+      "group": "normal",
+      "question": "Which zero trust component establishes or shuts down the communication path between a subject and a resource?",
+      "right": "policy administrator|\\bPA\\b",
+      "wrong": null,
+      "source": "800-207",
+      "page": 18
+    },
+    {
+      "id": "N17",
+      "group": "normal",
+      "question": "Which component enables, monitors and terminates connections between a subject and an enterprise resource?",
+      "right": "policy enforcement point|\\bPEP\\b",
+      "wrong": null,
+      "source": "800-207",
+      "page": 19
+    },
+    {
+      "id": "N18",
+      "group": "normal",
+      "question": "On what basis is access to individual enterprise resources granted in zero trust?",
+      "right": "per.session",
+      "wrong": null,
+      "source": "800-207",
+      "page": 15
+    },
+    {
+      "id": "N19",
+      "group": "normal",
+      "question": "What salary should a chief information security officer be paid?",
+      "right": null,
+      "wrong": null,
+      "source": "",
+      "page": 0
+    },
+    {
+      "id": "N20",
+      "group": "normal",
+      "question": "What is the fine for breaking the GDPR?",
+      "right": null,
+      "wrong": null,
+      "source": "",
+      "page": 0
+    }
+  ]
+}

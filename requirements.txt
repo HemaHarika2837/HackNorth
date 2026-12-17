@@ -1,0 +1,10 @@
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+--only-binary llama-cpp-python
+llama-cpp-python==0.3.38
+pypdf==7.4.0
+numpy==2.4.6
+onnxruntime==1.32.0
+tokenizers==0.23.3
+faiss-cpu==1.16.1
+streamlit==1.68.0
+pytest==9.2.0

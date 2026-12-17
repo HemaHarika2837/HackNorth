@@ -1,0 +1,28 @@
+{
+  "official_publishers": [
+    "National Institute of Standards and Technology"
+  ],
+  "approved": [
+    {
+      "file": "NIST.SP.800-63B-4.pdf",
+      "title": "Digital Identity Guidelines: Authentication and Authenticator Management",
+      "publisher": "National Institute of Standards and Technology",
+      "date": "2025-07-31",
+      "sha256": "d9ab89576b5ae2cfb3ba37781110788dea27a85a5079496dbfc1a79834670afd"
+    },
+    {
+      "file": "NIST.SP.800-207.pdf",
+      "title": "Zero Trust Architecture",
+      "publisher": "National Institute of Standards and Technology",
+      "date": "2020-08-11",
+      "sha256": "0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d"
+    },
+    {
+      "file": "NIST.SP.800-34r1.pdf",
+      "title": "Contingency Planning Guide for Federal Information Systems",
+      "publisher": "National Institute of Standards and Technology",
+      "date": "2010-05-31",
+      "sha256": "476f04d4c60b0770c1ac8b2720551972074ce78e936a3e7a535048416111d0df"
+    }
+  ]
+}
